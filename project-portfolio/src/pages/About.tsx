@@ -34,7 +34,7 @@ export default function About() {
 
       <div className="mt-6 space-y-4 text-neutral-400 leading-relaxed">
         <p>
-          I'm a Junior Fullstack Developer focused on building workflow-driven systems —
+          I'm a Fullstack Developer focused on building workflow-driven systems —
           things like approval engines, applicant tracking flows, and employee movement
           pipelines. I care about data integrity, clean state transitions, and backend
           architectures that stay maintainable as requirements evolve.
@@ -91,12 +91,12 @@ export default function About() {
       <div className="mt-12 rounded-xl border border-violet-500/20 bg-violet-500/5 p-6">
         <h2 className="font-semibold text-white">What I'm looking for</h2>
         <p className="mt-2 text-sm text-neutral-400 leading-relaxed">
-          Opportunities to contribute as a Junior Backend or Fullstack Developer —
+          Opportunities to contribute as a Fullstack Developer —
           focusing on building scalable systems, improving backend architecture, and
           solving real-world workflow problems.
         </p>
         <a
-          href="mailto:hello@example.com"
+          href="mailto:ceejayagbunag@gmail.com"
           className="mt-4 inline-flex rounded-lg bg-violet-600 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-violet-500"
         >
           Get in touch
@@ -105,8 +105,8 @@ export default function About() {
 
       {/* Links */}
       <div className="mt-8 flex flex-wrap gap-4 text-sm text-neutral-500">
-        <a href="#" className="transition-colors hover:text-white">GitHub ↗</a>
-        <a href="#" className="transition-colors hover:text-white">Resume (PDF) ↗</a>
+        {/* <a href="#" className="transition-colors hover:text-white">GitHub ↗</a>
+        <a href="#" className="transition-colors hover:text-white">Resume (PDF) ↗</a> */}
         <Link to="/projects" className="transition-colors hover:text-white">
           See my projects →
         </Link>

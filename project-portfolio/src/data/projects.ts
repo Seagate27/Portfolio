@@ -19,7 +19,7 @@ export const projects: Project[] = [
     description:
       'A full-featured ATS designed to manage manpower requisitions, job postings, and applicant lifecycles. Features a sequential approval workflow engine, automated email notifications, Synology NAS file storage, and automated Facebook job posting via n8n webhooks.',
     tags: ['React', 'Node.js', 'Express', 'MongoDB', 'SendGrid', 'Socket.IO', 'n8n'],
-    year: 2024,
+    year: 2025,
     deployed: true,
     highlights: [
       'Sequential approval workflow system for manpower requisitions with dynamic approver ordering',
@@ -39,16 +39,41 @@ export const projects: Project[] = [
     description:
       'A backend-focused employee management system handling employee records, movements, and approval workflows. Built on a strongly-typed TypeScript + Prisma + PostgreSQL stack with Keycloak-based JWT authentication and automatic user provisioning on first login.',
     tags: ['Node.js', 'Express', 'TypeScript', 'Prisma', 'PostgreSQL', 'Keycloak'],
-    year: 2024,
+    year: 2025,
     deployed: false,
     highlights: [
       'Relational schema designed with Prisma ORM and PostgreSQL for structured employee and workflow data',
       'Employee movement system: promotions, transfers, salary adjustments, and status changes',
       'Dynamic approval workflow engine using configurable workflow templates and steps',
-      'Eliminated dual approval tracking to prevent conflicting states and improve data consistency',
       'Keycloak-based authentication with JWT validation via JWKS endpoint',
       'Automatic user provisioning on first login with idempotent database sync',
-      'Modular TypeScript architecture with strong typing throughout',
     ],
   },
+  {
+    id: "evaluation-system",
+    title: "Faculty Evaluation System",
+    tagline: "Role-based evaluation platform with dynamic questionnaires",
+    description:
+      "A fullstack evaluation system that allows administrators to manage academic years, define evaluation criteria, and deploy questionnaires, while faculty and staff interact with role-based interfaces. Focused on dynamic form handling, role-based routing, and consistent state management.",
+    tags: [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Keycloak",
+      "MUI"
+    ],
+    year: 2026,
+    deployed: false,
+    highlights: [
+      "Implemented role-based access control using Keycloak (Admin, Faculty, Staff)",
+      "Built dynamic questionnaire system with structured answer mapping",
+      "Handled complex form state using React Hook Form with default value synchronization",
+      "Developed protected routing system based on user roles",
+      "Implemented global academic year context for consistent data filtering",
+      "Integrated automatic user provisioning on first login",
+      "Structured frontend using modular components with MUI and React context"
+    ]
+  }
 ]

@@ -24,7 +24,7 @@ export default function Home() {
         </span>
       </h1>
 
-      <p className="mt-4 text-lg font-medium text-neutral-300">Junior Fullstack Developer</p>
+      <p className="mt-4 text-lg font-medium text-neutral-300">Fullstack Developer</p>
 
       <p className="mt-4 max-w-xl text-base text-neutral-400 leading-relaxed">
         Building workflow-driven systems with MERN, PostgreSQL, and secure authentication
