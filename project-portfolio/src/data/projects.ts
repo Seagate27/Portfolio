@@ -80,5 +80,23 @@ export const projects: Project[] = [
       "Integrated automatic user provisioning on first login",
       "Structured frontend using modular components with MUI and React context"
     ],
+  },
+  {
+    id: 'smart-gym-access',
+    title: 'Smart Gym Access & Session Management System',
+    tagline: 'Tap-to-enter NFC gym access with credit-based session tracking',
+    description:
+      'A full-stack system that replaces a gym\'s manual logbook with a tap-to-enter experience: members tap an NFC card at an ESP32 kiosk, and the backend instantly checks membership, logs the visit, deducts a session credit, and returns the remaining balance — all in one tap. Staff manage members, memberships, cards, and reporting from a secure Keycloak-protected React dashboard.',
+    tags: ['Node.js', 'Express', 'TypeScript', 'Prisma', 'PostgreSQL', 'Keycloak', 'React', 'ESP32'],
+    year: 2026,
+    deployed: false,
+    highlights: [
+      'IoT + web integration: custom ESP32 NFC kiosk firmware talking to a REST backend that owns every decision — the hardware is a pure input device',
+      'Audit-grade data model: immutable attendance log and a credit-transaction ledger (balance always reconcilable, soft-delete via status enums, no hard deletes)',
+      'Two isolated auth mechanisms: Keycloak JWKS bearer tokens (RS256) for the dashboard and hashed per-device API keys for kiosks — never mixed',
+      'Transactional tap flow: validity → duplicate-scan cooldown → attendance → credit deduction, executed atomically in a single Prisma transaction',
+      'Production-minded backend: TypeScript strict mode, centralized error handling, a consistent response envelope, config-driven values, and rate limiting on sensitive endpoints',
+      'Modern React dashboard: feature-first structure with TanStack Query, React Hook Form + Zod, shadcn/ui, and Recharts for attendance trends and peak-hour analytics',
+    ],
   }
 ]
