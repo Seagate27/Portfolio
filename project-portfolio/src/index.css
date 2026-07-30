@@ -1,13 +1,154 @@
 @import "tailwindcss";
 
+/* ------------------------------------------------------------------ *
+ *  SYSTEMS BLUEPRINT — design tokens
+ * ------------------------------------------------------------------ */
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Base surfaces */
+  --color-ink: #0a1020;
+  --color-ink-2: #0e1626;
+  --color-surface: #111c30;
+
+  /* Instrument accents */
+  --color-accent: #38e0d6;
+  --color-accent-soft: #22d3ee;
+  --color-live: #34d399;
+  --color-signal: #f5b544;
+
+  /* Text ramp */
+  --color-fg: #e6edf3;
+  --color-fg-muted: #8b98a5;
+  --color-fg-faint: #5b6673;
+}
+
+:root {
+  --grid: rgba(120, 200, 220, 0.055);
+  --grid-strong: rgba(120, 200, 220, 0.11);
+  --hairline: rgba(120, 200, 220, 0.14);
+}
+
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
+  background-color: var(--color-ink);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(56, 224, 214, 0.28);
+  color: #ffffff;
+}
+
+/* Thin instrument scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-ink);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 200, 220, 0.16);
+  border: 2px solid var(--color-ink);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 224, 214, 0.4);
+}
+
+/* ------------------------------------------------------------------ *
+ *  Blueprint background utilities
+ * ------------------------------------------------------------------ */
+.bp-grid {
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid-strong) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-strong) 1px, transparent 1px);
+  background-size:
+    32px 32px,
+    32px 32px,
+    160px 160px,
+    160px 160px;
+  background-position: center;
+}
+
+.bp-glow {
+  background:
+    radial-gradient(
+      60rem 60rem at 78% -8%,
+      rgba(56, 224, 214, 0.1),
+      transparent 60%
+    ),
+    radial-gradient(
+      50rem 50rem at 8% 108%,
+      rgba(34, 211, 238, 0.08),
+      transparent 55%
+    );
+}
+
+/* Fine film grain */
+.bp-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+}
+
+/* Dotted leader line used by section headers */
+.bp-leader {
+  background-image: linear-gradient(
+    to right,
+    var(--hairline) 0 2px,
+    transparent 2px 8px
+  );
+  background-size: 8px 1px;
+  background-repeat: repeat-x;
+  background-position: left center;
+}
+
+/* Live status LED */
+@keyframes bp-blink {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.5);
+  }
+  50% {
+    opacity: 0.55;
+    box-shadow: 0 0 0 4px rgba(52, 211, 153, 0);
+  }
+}
+.bp-led {
+  animation: bp-blink 2.4s ease-in-out infinite;
+}
+
+/* ------------------------------------------------------------------ *
+ *  Reduced motion
+ * ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
 }

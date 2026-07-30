@@ -1,4 +1,8 @@
 import { Link } from 'react-router-dom'
+import { motion } from 'motion/react'
+import NodeFrame from '../components/NodeFrame'
+import SectionHeader from '../components/SectionHeader'
+import { fadeItem, inView, riseItem, stagger } from '../components/motionVariants'
 
 const strengths = [
   'Designing and implementing workflow-based systems',
@@ -9,106 +13,149 @@ const strengths = [
 ]
 
 const stackGroups = [
+  { label: 'BACKEND', items: ['Node.js', 'Express', 'Prisma ORM', 'PostgreSQL', 'MongoDB'] },
   {
-    label: 'Backend',
-    items: ['Node.js', 'Express', 'Prisma ORM', 'PostgreSQL', 'MongoDB'],
-  },
-  {
-    label: 'Frontend',
+    label: 'FRONTEND',
     items: ['React', 'Vite', 'TypeScript', 'Material UI (MUI)', 'React Hook Form', 'Zod'],
   },
+  { label: 'AUTH & SECURITY', items: ['Keycloak', 'JWT', 'JWKS Validation'] },
   {
-    label: 'Auth & Security',
-    items: ['Keycloak', 'JWT', 'JWKS Validation'],
-  },
-  {
-    label: 'DevOps & Infrastructure',
+    label: 'DEVOPS & INFRASTRUCTURE',
     items: ['Docker', 'PM2', 'Nginx', 'Apache', 'Synology NAS'],
   },
 ]
 
 export default function About() {
   return (
-    <main className="mx-auto max-w-3xl px-6 pt-32 pb-20">
-      <h1 className="text-3xl font-bold text-white">About me</h1>
+    <main className="mx-auto max-w-3xl px-5 pt-16 pb-10 sm:px-8">
+      <motion.div variants={stagger} initial="hidden" animate="show">
+        <motion.p
+          variants={fadeItem}
+          className="font-mono text-[11px] tracking-[0.24em] text-[var(--color-fg-faint)]"
+        >
+          03 / OPERATOR PROFILE
+        </motion.p>
+        <motion.h1
+          variants={riseItem}
+          className="mt-3 font-display text-4xl font-extrabold tracking-tight text-[var(--color-fg)] sm:text-5xl"
+        >
+          About me
+        </motion.h1>
 
-      <div className="mt-6 space-y-4 text-neutral-400 leading-relaxed">
-        <p>
-          I'm a Fullstack Developer focused on building workflow-driven systems —
-          things like approval engines, applicant tracking flows, and employee movement
-          pipelines. I care about data integrity, clean state transitions, and backend
-          architectures that stay maintainable as requirements evolve.
-        </p>
-        <p>
-          I've shipped production systems using the MERN stack and PostgreSQL, integrated
-          Keycloak for JWT-based auth, and worked with tools like n8n, SendGrid, and
-          Synology NAS in real deployments.
-        </p>
-      </div>
+        <motion.div
+          variants={riseItem}
+          className="mt-6 space-y-4 leading-relaxed text-[var(--color-fg-muted)]"
+        >
+          <p>
+            I'm a Fullstack Developer focused on building workflow-driven systems — things like
+            approval engines, applicant tracking flows, and employee movement pipelines. I care
+            about data integrity, clean state transitions, and backend architectures that stay
+            maintainable as requirements evolve.
+          </p>
+          <p>
+            I've shipped production systems using the MERN stack and PostgreSQL, integrated
+            Keycloak for JWT-based auth, and worked with tools like n8n, SendGrid, and Synology
+            NAS in real deployments.
+          </p>
+        </motion.div>
+      </motion.div>
 
-      {/* Key strengths */}
-      <div className="mt-12">
-        <h2 className="text-sm font-semibold uppercase tracking-widest text-neutral-500">
-          Key Strengths
-        </h2>
-        <ul className="mt-4 space-y-2">
-          {strengths.map((s) => (
-            <li key={s} className="flex items-start gap-3 text-neutral-300 text-sm">
-              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-violet-400" />
-              {s}
+      {/* strengths */}
+      <motion.section
+        variants={fadeItem}
+        initial="hidden"
+        whileInView="show"
+        viewport={inView}
+        className="mt-14"
+      >
+        <SectionHeader index="01" title="Key Strengths" suffix="// CAPABILITIES" />
+        <ol className="relative mt-6 space-y-4 border-l border-[var(--hairline)] pl-6">
+          {strengths.map((s, i) => (
+            <li key={s} className="relative flex items-start gap-3">
+              <span className="absolute -left-[1.6rem] top-1 h-2 w-2 rounded-full border border-[color:var(--color-accent)] bg-[var(--color-ink)]" />
+              <span className="font-mono text-[10px] tracking-[0.2em] text-[var(--color-fg-faint)]">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <span className="text-sm text-[var(--color-fg-muted)]">{s}</span>
             </li>
           ))}
-        </ul>
-      </div>
+        </ol>
+      </motion.section>
 
-      {/* Tech stack */}
-      <div className="mt-12">
-        <h2 className="text-sm font-semibold uppercase tracking-widest text-neutral-500">
-          Tech Stack
-        </h2>
-        <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
-          {stackGroups.map(({ label, items }) => (
-            <div key={label} className="rounded-xl border border-white/10 bg-white/5 p-4">
-              <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-neutral-500">
-                {label}
-              </p>
-              <div className="flex flex-wrap gap-1.5">
-                {items.map((item) => (
-                  <span
-                    key={item}
-                    className="rounded-md border border-white/10 px-2.5 py-0.5 text-xs text-neutral-400"
-                  >
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* What I'm looking for */}
-      <div className="mt-12 rounded-xl border border-violet-500/20 bg-violet-500/5 p-6">
-        <h2 className="font-semibold text-white">What I'm looking for</h2>
-        <p className="mt-2 text-sm text-neutral-400 leading-relaxed">
-          Opportunities to contribute as a Fullstack Developer —
-          focusing on building scalable systems, improving backend architecture, and
-          solving real-world workflow problems.
-        </p>
-        <a
-          href="mailto:ceejayagbunag@gmail.com"
-          className="mt-4 inline-flex rounded-lg bg-violet-600 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-violet-500"
+      {/* tech stack */}
+      <motion.section
+        variants={fadeItem}
+        initial="hidden"
+        whileInView="show"
+        viewport={inView}
+        className="mt-14"
+      >
+        <SectionHeader index="02" title="Tech Stack" suffix="// TOOLCHAIN" />
+        <motion.div
+          variants={stagger}
+          initial="hidden"
+          whileInView="show"
+          viewport={inView}
+          className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2"
         >
-          Get in touch
-        </a>
-      </div>
+          {stackGroups.map(({ label, items }, i) => (
+            <motion.div key={label} variants={riseItem}>
+              <NodeFrame label={`NODE_${String(i + 1).padStart(2, '0')}`} className="h-full">
+                <div className="p-4">
+                  <p className="mb-3 font-mono text-[11px] tracking-[0.18em] text-[var(--color-fg-muted)]">
+                    {label}
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {items.map((item) => (
+                      <span
+                        key={item}
+                        className="border border-[var(--hairline)] px-2.5 py-0.5 font-mono text-[10px] tracking-wide text-[var(--color-fg-muted)]"
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </NodeFrame>
+            </motion.div>
+          ))}
+        </motion.div>
+      </motion.section>
 
-      {/* Links */}
-      <div className="mt-8 flex flex-wrap gap-4 text-sm text-neutral-500">
-        {/* <a href="#" className="transition-colors hover:text-white">GitHub ↗</a>
-        <a href="#" className="transition-colors hover:text-white">Resume (PDF) ↗</a> */}
-        <Link to="/projects" className="transition-colors hover:text-white">
-          See my projects →
+      {/* looking for */}
+      <motion.section
+        variants={fadeItem}
+        initial="hidden"
+        whileInView="show"
+        viewport={inView}
+        className="mt-14"
+      >
+        <NodeFrame label="SIGNAL" meta="// INBOUND" tone="live">
+          <div className="p-6">
+            <h2 className="font-display text-xl font-bold text-[var(--color-fg)]">
+              What I'm looking for
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-[var(--color-fg-muted)]">
+              Opportunities to contribute as a Fullstack Developer — focusing on building
+              scalable systems, improving backend architecture, and solving real-world workflow
+              problems.
+            </p>
+            <a
+              href="mailto:ceejayagbunag@gmail.com"
+              className="mt-5 inline-flex border border-[color:var(--color-accent)] bg-[color:var(--color-accent)]/10 px-5 py-2.5 font-mono text-xs tracking-[0.16em] text-[color:var(--color-accent)] transition-colors hover:bg-[color:var(--color-accent)]/20"
+            >
+              GET IN TOUCH ↗
+            </a>
+          </div>
+        </NodeFrame>
+      </motion.section>
+
+      <div className="mt-8">
+        <Link
+          to="/projects"
+          className="font-mono text-[11px] tracking-[0.16em] text-[var(--color-fg-faint)] transition-colors hover:text-[color:var(--color-accent)]"
+        >
+          SEE MY PROJECTS →
         </Link>
       </div>
     </main>

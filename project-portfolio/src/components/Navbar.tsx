@@ -1,38 +1,69 @@
 import { NavLink } from 'react-router-dom'
+import { motion } from 'motion/react'
+import { ease } from './motionVariants'
 
 const links = [
-  { to: '/', label: 'Home' },
-  { to: '/projects', label: 'Projects' },
-  { to: '/about', label: 'About' },
+  { to: '/', label: 'HOME', idx: '01' },
+  { to: '/projects', label: 'PROJECTS', idx: '02' },
+  { to: '/about', label: 'ABOUT', idx: '03' },
 ]
 
 export default function Navbar() {
   return (
-    <header className="fixed top-0 inset-x-0 z-50 border-b border-white/10 bg-neutral-950/80 backdrop-blur-md">
-      <nav className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-        <NavLink to="/" className="text-sm font-semibold tracking-widest text-white uppercase">
-          cj.dev
+    <motion.header
+      initial={{ opacity: 0, y: -12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6, ease }}
+      className="sticky top-0 z-40 border-b border-[var(--hairline)] bg-[var(--color-ink)]/70 backdrop-blur-md"
+    >
+      <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5 sm:px-8">
+        {/* system id */}
+        <NavLink to="/" className="group flex items-center gap-2.5">
+          <span className="relative flex h-2 w-2">
+            <span className="bp-led absolute inline-flex h-2 w-2 rounded-full bg-[var(--color-live)]" />
+          </span>
+          <span className="font-mono text-sm font-semibold tracking-[0.18em] text-[var(--color-fg)]">
+            CJ<span className="text-[color:var(--color-accent)]">//</span>DEV
+          </span>
         </NavLink>
-        <ul className="flex items-center gap-1">
-          {links.map(({ to, label }) => (
+
+        {/* nav */}
+        <ul className="flex items-center gap-1 sm:gap-2">
+          {links.map(({ to, label, idx }) => (
             <li key={to}>
-              <NavLink
-                to={to}
-                end
-                className={({ isActive }) =>
-                  `rounded-md px-3 py-1.5 text-sm transition-colors ${
-                    isActive
-                      ? 'bg-white/10 text-white'
-                      : 'text-neutral-400 hover:text-white'
-                  }`
-                }
-              >
-                {label}
+              <NavLink to={to} end>
+                {({ isActive }) => (
+                  <span
+                    className={`group relative flex items-center gap-1.5 px-2.5 py-1.5 font-mono text-[11px] tracking-[0.18em] transition-colors sm:px-3 ${
+                      isActive
+                        ? 'text-[var(--color-fg)]'
+                        : 'text-[var(--color-fg-faint)] hover:text-[var(--color-fg)]'
+                    }`}
+                  >
+                    <span
+                      className={`text-[9px] ${
+                        isActive
+                          ? 'text-[color:var(--color-accent)]'
+                          : 'text-[var(--color-fg-faint)] group-hover:text-[color:var(--color-accent)]'
+                      }`}
+                    >
+                      {idx}
+                    </span>
+                    <span className="hidden sm:inline">{label}</span>
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-underline"
+                        className="absolute inset-x-1 -bottom-px h-px bg-[color:var(--color-accent)]"
+                        transition={{ duration: 0.3, ease }}
+                      />
+                    )}
+                  </span>
+                )}
               </NavLink>
             </li>
           ))}
         </ul>
       </nav>
-    </header>
+    </motion.header>
   )
 }

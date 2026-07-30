@@ -1,3 +1,8 @@
+export interface ProjectImage {
+  src: string
+  caption?: string
+}
+
 export interface Project {
   id: string
   title: string
@@ -30,7 +35,7 @@ export const projects: Project[] = [
       'Direct hire logic and slot tracking to keep vacancy counts accurate',
       'Automated job posting via n8n webhook integration with Facebook API',
     ],
-    live: 'https://apply.lorma.edu'
+    live: 'https://apply.lorma.edu',
   },
   {
     id: 'ems',
@@ -74,6 +79,6 @@ export const projects: Project[] = [
       "Implemented global academic year context for consistent data filtering",
       "Integrated automatic user provisioning on first login",
       "Structured frontend using modular components with MUI and React context"
-    ]
+    ],
   }
 ]
