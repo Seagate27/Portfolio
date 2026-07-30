@@ -59,11 +59,9 @@ export default function Home() {
           <motion.div variants={riseItem} className="mt-8 max-w-2xl">
             <p className="font-mono text-sm tracking-[0.14em] text-[var(--color-fg-muted)]">
               FULLSTACK DEVELOPER
-              <span className="mx-3 text-[var(--color-fg-faint)]/60">/</span>
-              SYSTEMS ENGINEER
             </p>
             <p className="mt-4 text-base leading-relaxed text-[var(--color-fg-muted)] sm:text-lg">
-              I engineer workflow-driven systems — approval engines, applicant-tracking
+              I develop workflow-driven systems — approval engines, applicant-tracking
               pipelines, and secure authentication architectures — built on the MERN stack
               and PostgreSQL.
             </p>
