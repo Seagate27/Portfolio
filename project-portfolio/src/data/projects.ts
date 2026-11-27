@@ -104,13 +104,13 @@ export const projects: Project[] = [
     title: 'Student Records Management System (RMS)',
     tagline: 'Digital registrar repository with OCR search and an audited document-request workflow',
     description:
-      'A secure digital repository that replaces a registrar\'s paper-based student records: staff digitize and version student documents, and every upload is OCR-indexed so scanned records are searchable by their contents. Students request official documents through a portal and track them through a fixed workflow — submission, review, payment verification, processing, release — with every state change audited, while the staff side is protected by Keycloak.',
+      'A secure digital repository that replaces a registrar\'s paper-based student records: staff digitize and version student documents, and every upload is OCR-indexed so scanned records are searchable by their contents. Students request official documents through a portal and track them through a fixed workflow — submission, review, payment verification, processing, release — with every state change audited, all behind Keycloak SSO.',
     tags: ['React', 'TypeScript', 'Node.js', 'Express', 'Prisma', 'PostgreSQL', 'Keycloak', 'Tesseract OCR'],
     year: 2026,
     deployed: true,
     live: 'https://records.lorma.edu',
     highlights: [
-      'Versioned document repository: replacements append a new version and prior versions are retained forever; file bytes never enter PostgreSQL — all I/O goes through a StorageProvider interface (local disk → S3/MinIO/SMB is a config change) with server-generated keys and SHA-256 checksums',
+      'Versioned document repository: replacements append a new version and prior versions are retained forever; file bytes never enter PostgreSQL — all I/O goes through a StorageProvider interface (local disk → S3/MinIO/SMB is a config change)',
       'OCR pipeline built on native Tesseract + Poppler: every upload is indexed so documents like a scanned Form 137 are searchable by their contents',
       'Request workflow as a status machine: allowed-transition map (illegal transitions → 409), mandatory remarks on rejection, terminal states that never transition, and an append-only history row written in the same transaction as each status change',
       'Payment gate and receipts: no payment before registrar approval; never-reused Official Receipt numbers (OR-{year}-{6-digit}) allocated from an append-only ledger in the same transaction that marks the payment paid, with voided receipts kept on record',
